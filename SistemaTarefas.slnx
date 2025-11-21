@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="SistemaTarefa.Tests/SistemaTarefa.Tests.csproj" Id="fd7cd302-0c93-4b7a-bcb7-774b50c82e54" />
   <Project Path="SistemaTarefas/SistemaTarefas.csproj" />
 </Solution>
