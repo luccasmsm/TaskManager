@@ -1,4 +1,4 @@
-name: Build e Testes Automatizados
+name: Build e Testes
 
 on: [push]
 
@@ -9,17 +9,16 @@ jobs:
     steps:
     - uses: actions/checkout@v3
 
-    - name: Instalar .NET
+    - name: Setup .NET
       uses: actions/setup-dotnet@v3
       with:
         dotnet-version: 8.0.x
 
-    - name: Restaurar Dependências
-      run: dotnet restore SistemaTarefas.sln
+    - name: Restore
+      run: dotnet restore
 
-    - name: Compilar (Build)
-      run: dotnet build SistemaTarefas.sln --no-restore
+    - name: Build
+      run: dotnet build --no-restore
 
-    - name: Rodar Testes
-      # Esse comando é o que garante a nota da Etapa 4 e 5!
-      run: dotnet test SistemaTarefas.sln --no-build --verbosity normal
+    - name: Test
+      run: dotnet test --no-build --verbosity normal
