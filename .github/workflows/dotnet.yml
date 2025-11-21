@@ -1,0 +1,25 @@
+name: Build e Testes Automatizados
+
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Instalar .NET
+      uses: actions/setup-dotnet@v3
+      with:
+        dotnet-version: 8.0.x
+
+    - name: Restaurar Dependências
+      run: dotnet restore SistemaTarefas.sln
+
+    - name: Compilar (Build)
+      run: dotnet build SistemaTarefas.sln --no-restore
+
+    - name: Rodar Testes
+      # Esse comando é o que garante a nota da Etapa 4 e 5!
+      run: dotnet test SistemaTarefas.sln --no-build --verbosity normal
